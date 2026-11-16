@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    router.navigate({ to: "/auth", replace: true });
+    router.navigate({ to: "/", replace: true }); // TODO: switch to "/auth" once the sign-in page exists
   }
 
   const value: AuthState = {

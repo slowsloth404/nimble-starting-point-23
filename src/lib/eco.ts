@@ -90,7 +90,7 @@ export function levelFor(points: number) {
   LEVELS.forEach((lvl, i) => {
     if (points >= lvl.min) index = i;
   });
-  const current = LEVELS[index];
+  const current = LEVELS[index] ?? LEVELS[0];
   const next = LEVELS[index + 1];
   const progress = next ? (points - current.min) / (next.min - current.min) : 1;
   return { name: current.name, next: next?.name ?? null, nextAt: next?.min ?? null, progress };
