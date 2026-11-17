@@ -29,7 +29,7 @@ export const CATEGORIES: { value: ReportCategory; label: string; emoji: string; 
 ];
 
 export function categoryInfo(value: ReportCategory) {
-  return CATEGORIES.find((c) => c.value === value) ?? CATEGORIES[0];
+  return CATEGORIES.find((c) => c.value === value) ?? CATEGORIES[0]!;
 }
 
 export function isUrgentCategory(value: ReportCategory) {

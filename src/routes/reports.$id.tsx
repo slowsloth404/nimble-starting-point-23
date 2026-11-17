@@ -47,7 +47,7 @@ function ReportDetail() {
     setBusy(true);
     const { error } = await supabase.from("reports").update({ status: s }).eq("id", id);
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Marked ${STATUS_LABEL[s]}`);
     refresh();
   }

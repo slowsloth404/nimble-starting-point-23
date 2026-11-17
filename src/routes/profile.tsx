@@ -36,7 +36,7 @@ function Profile() {
       <div className="rounded-xl bg-card p-4 border border-border">
         <h1 className="font-display text-2xl font-bold">@{profile.username}</h1>
         <p className="text-sm text-muted-foreground">{roles.join(", ")} · {profile.points} pts · {lvl.name}</p>
-        {lvl.next && <><Progress value={lvl.progress * 100} className="mt-2" /><p className="mt-1 text-xs text-muted-foreground">{lvl.nextAt! - profile.points} pts to {lvl.next}</p></>}
+        {lvl.next && <><Progress value={lvl.progress * 100} className="mt-2" /><p className="mt-1 text-xs text-muted-foreground">{(lvl.nextAt ?? 0) - profile.points} pts to {lvl.next}</p></>}
       </div>
       {isStaff && <Button asChild variant="outline"><Link to="/dashboard">Open official dashboard</Link></Button>}
       <section><h2 className="mb-2 font-semibold">Badges</h2>

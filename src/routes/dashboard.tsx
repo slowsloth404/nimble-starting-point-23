@@ -1,0 +1,33 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { StatusPill } from "@/components/AppShell";
+import { useAuth } from "@/lib/auth-context";
+import { reportsQuery } from "@/lib/queries";
+import { categoryInfo, isOpen, isOverdue, STATUS_LABEL, statusTone, timeAgo } from "@/lib/eco";
+
+export const Route = createFileRoute("/dashboard")({
+  head: () => ({ meta: [{ title: "Official dashboard — EcoMap" }, { name: "description", content: "Ward officials manage open waste reports." }, { property: "og:title", content: "Official dashboard — EcoMap" }, { property: "og:description", content: "Manage ward waste reports." }] }),
+  component: Dashboard,
+});
+
+function Dashboard() {
+  const { isStaff, loading } = useAuth();
+  const q = useQuery(reportsQuery);
+  if (loading) return <p className="p-6 text-sm">Loading…</p>;
+  if (!isStaff) return <p className="p-6">Access denied — officials only.</p>;
+  const open = (q.data ?? []).filter((r) => isOpen(r.status)).sort((a, b) => Number(b.priority === "urgent") - Number(a.priority === "urgent"));
+  return (
+    <div className="space-y-3 p-4">
+      <h1 className="font-display text-2xl font-bold">Open reports ({open.length})</h1>
+      <p className="text-sm text-muted-foreground">Urgent: {open.filter((r) => r.priority === "urgent").length} · Overdue: {open.filter((r) => isOverdue(r)).length}</p>
+      <ul className="space-y-2">
+        {open.map((r) => (
+          <li key={r.id}><Link to="/reports/$id" params={{ id: r.id }} className="flex items-center justify-between rounded-lg border border-border bg-card p-3 text-sm">
+            <span>{categoryInfo(r.category).emoji} {r.ticket_id} · {timeAgo(r.created_at)} {r.priority === "urgent" && <b className="text-destructive">URGENT</b>} {isOverdue(r) && <b className="text-warning">OVERDUE</b>}</span>
+            <StatusPill tone={statusTone(r.status)}>{STATUS_LABEL[r.status]}</StatusPill>
+          </Link></li>
+        ))}
+      </ul>
+    </div>
+  );
+}

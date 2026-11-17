@@ -36,7 +36,7 @@ function Home() {
   async function demoLogin(d: (typeof DEMO)[number]) {
     await supabase.auth.signOut();
     const { error } = await supabase.auth.signInWithPassword({ email: d.email, password: d.password });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Signed in as demo ${d.label.toLowerCase()}`);
     navigate({ to: d.to });
   }
