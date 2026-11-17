@@ -1,0 +1,43 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+
+export type Report = Database["public"]["Tables"]["reports"]["Row"];
+export type Ward = Database["public"]["Tables"]["wards"]["Row"];
+
+export const reportsQuery = queryOptions({
+  queryKey: ["reports"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("reports").select("*").order("created_at", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});
+
+export const wardsQuery = queryOptions({
+  queryKey: ["wards"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("wards").select("*").order("name");
+    if (error) throw error;
+    return data;
+  },
+});
+
+export const statsQuery = queryOptions({
+  queryKey: ["stats"],
+  queryFn: async () => {
+    const { data, error } = await supabase.rpc("public_stats");
+    if (error) throw error;
+    return data as { total_reports: number; cleaned: number; avg_response_hours: number | null; active_citizens: number; est_waste_kg: number };
+  },
+});
+
+export const leaderboardQuery = (period: "week" | "all") =>
+  queryOptions({
+    queryKey: ["leaderboard", period],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("leaderboard", { p_period: period });
+      if (error) throw error;
+      return data;
+    },
+  });
