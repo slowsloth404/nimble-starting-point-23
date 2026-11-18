@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "EcoMap Kolkata" },
+      { title: "EcoMap Bhatkal" },
       { name: "description", content: "Report and track civic waste in your ward." },
       { name: "theme-color", content: "#2f7d55" },
       { property: "og:type", content: "website" },

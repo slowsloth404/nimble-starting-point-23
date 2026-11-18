@@ -5,7 +5,7 @@ import { leaderboardQuery } from "@/lib/queries";
 import { levelFor } from "@/lib/eco";
 
 export const Route = createFileRoute("/leaderboard")({
-  head: () => ({ meta: [{ title: "Leaderboard — EcoMap" }, { name: "description", content: "Top citizens keeping Kolkata clean." }, { property: "og:title", content: "Leaderboard — EcoMap" }, { property: "og:description", content: "Weekly and all-time eco heroes." }] }),
+  head: () => ({ meta: [{ title: "Leaderboard — EcoMap" }, { name: "description", content: "Top citizens keeping Bhatkal clean." }, { property: "og:title", content: "Leaderboard — EcoMap" }, { property: "og:description", content: "Weekly and all-time eco heroes." }] }),
   component: Board,
 });
 

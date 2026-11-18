@@ -11,9 +11,9 @@ import { categoryInfo, formatHours, STATUS_LABEL, statusTone, timeAgo } from "@/
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EcoMap — Report civic waste in Kolkata" },
+      { title: "EcoMap — Report civic waste in Bhatkal" },
       { name: "description", content: "Snap a photo of garbage, burning or stagnant water and track the clean-up in your ward." },
-      { property: "og:title", content: "EcoMap — Report civic waste in Kolkata" },
+      { property: "og:title", content: "EcoMap — Report civic waste in Bhatkal" },
       { property: "og:description", content: "Snap, report and track waste clean-ups ward by ward." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

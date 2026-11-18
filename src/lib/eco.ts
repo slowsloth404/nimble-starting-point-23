@@ -125,9 +125,9 @@ export function nearestWard<T extends { center_lat: number; center_lng: number }
   return best;
 }
 
-/** Centre of the demo city (Kolkata) for the map. */
-export const CITY_CENTER: [number, number] = [22.555, 88.38];
-export const CITY_NAME = "Kolkata";
+/** Centre of the demo city (Bhatkal) for the map. */
+export const CITY_CENTER: [number, number] = [13.985, 74.556];
+export const CITY_NAME = "Bhatkal";
 
 // ---------- Formatting ----------
 export function timeAgo(iso: string, now: Date = new Date()) {
