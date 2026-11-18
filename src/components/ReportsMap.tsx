@@ -31,6 +31,7 @@ export default function ReportsMap({ reports, wards, onOpen, height = "70vh" }: 
       m.bindTooltip(`${r.ticket_id} · ${STATUS_LABEL[r.status]}${isOverdue(r) ? " · OVERDUE" : ""}`);
       m.on("click", () => openRef.current(r.id));
     });
+    if (reports.length && map.current) map.current.fitBounds(L.latLngBounds(reports.map((r) => [r.lat, r.lng] as [number, number])), { padding: [30, 30], maxZoom: 15 });
   }, [reports, wards]);
 
   return <div ref={el} style={{ height }} className="w-full" />;
