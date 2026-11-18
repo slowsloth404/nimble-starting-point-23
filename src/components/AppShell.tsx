@@ -16,7 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background pb-20">
       <header className="sticky top-0 z-[500] flex items-center justify-between border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
-        <Link to="/" className="font-display text-lg font-bold text-primary">EcoMap <span className="text-xs font-normal text-muted-foreground">Kolkata</span></Link>
+        <Link to="/" className="font-display text-lg font-bold text-primary">EcoMap <span className="text-xs font-normal text-muted-foreground">bhatkal</span></Link>
         {profile ? (
           <Link to="/profile" className="text-sm text-muted-foreground">@{profile.username} · <span className="font-semibold text-foreground">{levelFor(profile.points).name}</span></Link>
         ) : (
