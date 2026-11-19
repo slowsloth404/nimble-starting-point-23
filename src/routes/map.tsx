@@ -16,10 +16,14 @@ function MapPage() {
   const wards = useQuery(wardsQuery);
   const [cat, setCat] = useState<ReportCategory | "all">("all");
   const [tone, setTone] = useState<"all" | "reported" | "progress" | "cleaned">("all");
+  const [heat, setHeat] = useState(false);
   const list = (reports.data ?? []).filter((r) => (cat === "all" || r.category === cat) && (tone === "all" || statusTone(r.status) === tone));
   return (
     <div>
       <div className="flex gap-2 overflow-x-auto p-2 text-xs">
+        <button type="button" className={`rounded border px-2 py-1 ${heat ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card"}`} onClick={() => setHeat(!heat)}>
+          {heat ? "Heat map: on" : "Heat map: off"}
+        </button>
         <select className="rounded border border-input bg-card px-2 py-1" value={tone} onChange={(e) => setTone(e.target.value as typeof tone)}>
           <option value="all">All statuses</option><option value="reported">Reported</option><option value="progress">In progress</option><option value="cleaned">Cleaned</option>
         </select>
@@ -29,7 +33,7 @@ function MapPage() {
         </select>
         <span className="self-center text-muted-foreground">{list.length} pins</span>
       </div>
-      <LazyMap reports={list} wards={wards.data ?? []} onOpen={(id) => navigate({ to: "/reports/$id", params: { id } })} height="calc(100vh - 170px)" />
+      <LazyMap reports={list} wards={wards.data ?? []} heat={heat} onOpen={(id) => navigate({ to: "/reports/$id", params: { id } })} height="calc(100vh - 170px)" />
     </div>
   );
 }

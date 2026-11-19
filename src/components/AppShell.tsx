@@ -1,17 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Home, Map, Plus, Trophy, User, LayoutDashboard } from "lucide-react";
+import { Home, Map, Plus, Trophy, User, LayoutDashboard, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { levelFor } from "@/lib/eco";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { profile, isStaff, session, loading } = useAuth();
+  const { profile, isStaff, isAdmin, session, loading } = useAuth();
   const items = [
     { to: "/", label: "Home", icon: Home },
     { to: "/map", label: "Map", icon: Map },
     { to: "/report", label: "Report", icon: Plus },
     { to: "/leaderboard", label: "Ranks", icon: Trophy },
     isStaff ? { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard } : { to: "/profile", label: "Me", icon: User },
+    ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: ShieldCheck } as const] : []),
   ] as const;
   return (
     <div className="min-h-screen bg-background pb-20">
