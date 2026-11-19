@@ -2,7 +2,7 @@
 
 ## Part 1 (core)
 - [ ] Roles, user_roles, official_emails allow-list, admin page, access denied
-- [ ] Email auth with verification, profile (username, points, level, role)
+- [x] Email auth with verification (+ Google, forgot password, resend link), profile (username, points, level, role)
 - [ ] Report screen (photo, GPS, category, note, ticket ID, face warning)
 - [ ] 3 Kolkata demo wards, nearest-ward routing, simulated municipality notification log
 - [ ] Status timeline + status_history + in-app notifications

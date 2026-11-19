@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth-context";
 import { levelFor } from "@/lib/eco";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { profile, isStaff } = useAuth();
+  const { profile, isStaff, session, loading } = useAuth();
   const items = [
     { to: "/", label: "Home", icon: Home },
     { to: "/map", label: "Map", icon: Map },
@@ -19,6 +19,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Link to="/" className="font-display text-lg font-bold text-primary">EcoMap <span className="text-xs font-normal text-muted-foreground">Bhatkal</span></Link>
         {profile ? (
           <Link to="/profile" className="text-sm text-muted-foreground">@{profile.username} · <span className="font-semibold text-foreground">{levelFor(profile.points).name}</span></Link>
+        ) : loading ? (
+          <span className="text-sm text-muted-foreground">…</span>
+        ) : session ? (
+          <Link to="/profile" className="text-sm font-semibold text-primary">My account</Link>
         ) : (
           <Link to="/auth" className="text-sm font-semibold text-primary">Sign in</Link>
         )}

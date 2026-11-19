@@ -1,5 +1,5 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -13,9 +13,7 @@ export const Route = createFileRoute("/profile")({
 });
 
 function Profile() {
-  const { userId, profile, roles, isStaff } = useAuth();
-  const navigate = useNavigate();
-  const qc = useQueryClient();
+  const { userId, profile, roles, isStaff, loading, signOut } = useAuth();
   const data = useQuery({
     queryKey: ["me", "page", userId],
     enabled: !!userId,
@@ -28,9 +26,9 @@ function Profile() {
       return { reports: r.data ?? [], notes: n.data ?? [], badges: b.data ?? [] };
     },
   });
+  if (loading) return <div className="p-6 text-center text-sm text-muted-foreground">Loading…</div>;
   if (!userId || !profile) return <div className="p-6 text-center"><Button asChild><Link to="/auth">Sign in</Link></Button></div>;
   const lvl = levelFor(profile.points);
-  async function out() { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); navigate({ to: "/", replace: true }); }
   return (
     <div className="space-y-5 p-4">
       <div className="rounded-xl bg-card p-4 border border-border">
@@ -49,7 +47,7 @@ function Profile() {
       <section><h2 className="mb-2 font-semibold">My reports</h2>
         <ul className="space-y-2">{(data.data?.reports ?? []).map((r) => <li key={r.id}><Link to="/reports/$id" params={{ id: r.id }} className="flex justify-between rounded border border-border bg-card p-2 text-sm"><span>{categoryInfo(r.category).emoji} {r.ticket_id}</span><StatusPill tone={statusTone(r.status)}>{STATUS_LABEL[r.status]}</StatusPill></Link></li>)}</ul>
       </section>
-      <Button variant="ghost" onClick={out}>Sign out</Button>
+      <Button variant="ghost" onClick={signOut}>Sign out</Button>
     </div>
   );
 }
