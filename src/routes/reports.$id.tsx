@@ -11,7 +11,7 @@ import { getCurrentPosition } from "@/lib/geo";
 import { categoryInfo, distanceMeters, isOverdue, STATUS_FLOW, STATUS_LABEL, statusTone, timeAgo, VERIFY_RADIUS_M, type ReportStatus } from "@/lib/eco";
 
 export const Route = createFileRoute("/reports/$id")({
-  head: () => ({ meta: [{ title: "Report details — EcoMap" }, { name: "description", content: "Status timeline and clean-up proof for this waste report." }, { property: "og:title", content: "Report details — EcoMap" }, { property: "og:description", content: "Track this waste report." }] }),
+  head: () => ({ meta: [{ title: "Report details — EcoMap" }, { name: "description", content: "Status timeline and clean-up proof for this waste report." }, { property: "og:title", content: "Report details — EcoMap" }, { property: "og:description", content: "Track this waste report." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: ReportDetail,
 });
 

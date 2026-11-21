@@ -6,7 +6,7 @@ import { reportsQuery, wardsQuery } from "@/lib/queries";
 import { CATEGORIES, statusTone, type ReportCategory } from "@/lib/eco";
 
 export const Route = createFileRoute("/map")({
-  head: () => ({ meta: [{ title: "Waste map — EcoMap Bhatkal" }, { name: "description", content: "Live map of reported waste across Bhatkal demo wards." }, { property: "og:title", content: "Waste map — EcoMap" }, { property: "og:description", content: "Red = reported, orange = in progress, green = cleaned." }] }),
+  head: () => ({ meta: [{ title: "Waste map — EcoMap Bhatkal" }, { name: "description", content: "Live map of reported waste across Bhatkal demo wards." }, { property: "og:title", content: "Waste map — EcoMap" }, { property: "og:description", content: "Red = reported, orange = in progress, green = cleaned." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: MapPage,
 });
 

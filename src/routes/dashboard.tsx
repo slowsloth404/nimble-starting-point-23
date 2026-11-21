@@ -6,7 +6,7 @@ import { reportsQuery } from "@/lib/queries";
 import { categoryInfo, isOpen, isOverdue, STATUS_LABEL, statusTone, timeAgo } from "@/lib/eco";
 
 export const Route = createFileRoute("/dashboard")({
-  head: () => ({ meta: [{ title: "Official dashboard — EcoMap" }, { name: "description", content: "Ward officials manage open waste reports." }, { property: "og:title", content: "Official dashboard — EcoMap" }, { property: "og:description", content: "Manage ward waste reports." }] }),
+  head: () => ({ meta: [{ title: "Official dashboard — EcoMap" }, { name: "description", content: "Ward officials manage open waste reports." }, { property: "og:title", content: "Official dashboard — EcoMap" }, { property: "og:description", content: "Manage ward waste reports." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Dashboard,
 });
 

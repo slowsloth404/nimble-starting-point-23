@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </header>
       <main className="mx-auto max-w-3xl">{children}</main>
-      <nav className="fixed inset-x-0 bottom-0 z-[500] grid grid-cols-5 border-t border-border bg-card">
+      <nav className="fixed inset-x-0 bottom-0 z-[500] grid border-t border-border bg-card" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map((it) => (
           <Link key={it.to} to={it.to} className="flex flex-col items-center gap-0.5 py-2 text-xs text-muted-foreground" activeProps={{ className: "text-primary font-semibold" }} activeOptions={{ exact: it.to === "/" }}>
             <it.icon className="h-5 w-5" />

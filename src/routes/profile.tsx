@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/auth-context";
 import { categoryInfo, levelFor, STATUS_LABEL, statusTone, timeAgo } from "@/lib/eco";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "My profile — EcoMap" }, { name: "description", content: "Your points, badges, reports and notifications." }, { property: "og:title", content: "My profile — EcoMap" }, { property: "og:description", content: "Your EcoMap progress." }] }),
+  head: () => ({ meta: [{ title: "My profile — EcoMap" }, { name: "description", content: "Your points, badges, reports and notifications." }, { property: "og:title", content: "My profile — EcoMap" }, { property: "og:description", content: "Your EcoMap progress." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Profile,
 });
 

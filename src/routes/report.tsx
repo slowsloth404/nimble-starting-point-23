@@ -12,7 +12,7 @@ import { getCurrentPosition, type GeoFix } from "@/lib/geo";
 import { CATEGORIES, isUrgentCategory, nearestWard, type ReportCategory } from "@/lib/eco";
 
 export const Route = createFileRoute("/report")({
-  head: () => ({ meta: [{ title: "Report waste — EcoMap" }, { name: "description", content: "Photo, location and category — report waste in under a minute." }, { property: "og:title", content: "Report waste — EcoMap" }, { property: "og:description", content: "Report waste in your ward." }] }),
+  head: () => ({ meta: [{ title: "Report waste — EcoMap" }, { name: "description", content: "Photo, location and category — report waste in under a minute." }, { property: "og:title", content: "Report waste — EcoMap" }, { property: "og:description", content: "Report waste in your ward." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: ReportPage,
 });
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import "leaflet.heat";
+import { HeatLayer } from "leaflet.heat";
 import { CITY_CENTER, categoryInfo, isOverdue, statusTone, STATUS_LABEL } from "@/lib/eco";
 import type { Report, Ward } from "@/lib/queries";
 
@@ -31,7 +31,7 @@ export default function ReportsMap({ reports, wards, onOpen, height = "70vh", he
     wards.forEach((w) => L.circle([w.center_lat, w.center_lng], { radius: w.radius_m, color: "#2f7d55", weight: 1, fillOpacity: 0.04 }).bindTooltip(`${w.name} (demo ward)`).addTo(g));
     if (heat && reports.length) {
       const points = reports.map((r) => [r.lat, r.lng, r.priority === "urgent" ? 1 : 0.6] as [number, number, number]);
-      heatLayer.current = L.heatLayer(points, { radius: 28, blur: 18, maxZoom: 17, max: 1.2 }).addTo(m);
+      heatLayer.current = (new HeatLayer(points, { radius: 35, blur: 25, maxZoom: 13, max: 2, minOpacity: 0.3, gradient: { 0.3: "#facc15", 0.6: "#f97316", 1: "#dc2626" } }) as unknown as L.Layer).addTo(m);
     }
     if (!heat) {
       reports.forEach((r) => {

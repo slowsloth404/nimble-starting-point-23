@@ -162,7 +162,8 @@ function AdminPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-semibold">@{p.username} <span className="font-normal text-muted-foreground">· {p.points} pts</span></span>
                   <span className="flex flex-wrap gap-1">
-                    {rs.map((r) => (
+                    {rs.filter((r) => r === "citizen").map((r) => <span key={r} className="rounded bg-muted px-1.5 text-xs">{r}</span>)}
+                    {rs.filter((r) => r !== "citizen").map((r) => (
                       <button
                         key={r}
                         type="button"
