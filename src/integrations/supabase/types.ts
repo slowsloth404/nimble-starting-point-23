@@ -21,6 +21,7 @@ export type Database = {
           icon: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           description: string
@@ -46,6 +47,7 @@ export type Database = {
           to_email: string
           ward_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -92,6 +94,7 @@ export type Database = {
           report_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -131,6 +134,7 @@ export type Database = {
           email: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           email: string
@@ -152,6 +156,7 @@ export type Database = {
           report_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -192,6 +197,7 @@ export type Database = {
           points: number
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -226,6 +232,7 @@ export type Database = {
           user_id: string
           ward_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           ai_category?: string | null
@@ -290,6 +297,7 @@ export type Database = {
           report_id: string
           status: Database["public"]["Enums"]["report_status"]
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
@@ -329,6 +337,7 @@ export type Database = {
           badge_code: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           awarded_at?: string
           badge_code: string
@@ -362,6 +371,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -387,6 +397,7 @@ export type Database = {
           report_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           after_photo_url: string
           created_at?: string
@@ -437,6 +448,7 @@ export type Database = {
           name: string
           radius_m: number
         }
+        ComputedFields: never
         Insert: {
           center_lat: number
           center_lng: number
@@ -461,7 +473,7 @@ export type Database = {
     }
     Functions: {
       admin_list_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -501,7 +513,7 @@ export type Database = {
           username: string
         }[]
       }
-      public_stats: { Args: never; Returns: Json }
+      public_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       status_label: {
         Args: { s: Database["public"]["Enums"]["report_status"] }
         Returns: string
