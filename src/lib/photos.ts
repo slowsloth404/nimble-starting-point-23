@@ -39,10 +39,10 @@ function isDirectUrl(path: string) {
 }
 
 /** Returns a displayable URL for a stored photo path. */
-export function usePhotoUrl(path: string | null | undefined) {
+export function usePhotoUrl(path: string | null | undefined, enabled = true) {
   return useQuery({
     queryKey: ["photo-url", path],
-    enabled: !!path,
+    enabled: enabled && !!path,
     staleTime: 50 * 60 * 1000,
     queryFn: async () => {
       if (!path) return null;

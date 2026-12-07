@@ -3,7 +3,10 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
 export type Report = Database["public"]["Tables"]["reports"]["Row"];
-export type Ward = Database["public"]["Tables"]["wards"]["Row"];
+export type Ward = Pick<
+  Database["public"]["Tables"]["wards"]["Row"],
+  "id" | "name" | "center_lat" | "center_lng" | "radius_m"
+>;
 
 export const reportsQuery = queryOptions({
   queryKey: ["reports"],
@@ -17,7 +20,8 @@ export const reportsQuery = queryOptions({
 export const wardsQuery = queryOptions({
   queryKey: ["wards"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("wards").select("*").order("name");
+    // Municipality email addresses are intentionally not granted to client roles.
+    const { data, error } = await supabase.from("wards").select("id, name, center_lat, center_lng, radius_m").order("name");
     if (error) throw error;
     return data;
   },

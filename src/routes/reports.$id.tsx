@@ -15,8 +15,10 @@ export const Route = createFileRoute("/reports/$id")({
   component: ReportDetail,
 });
 
-function Photo({ path, alt }: { path: string; alt: string }) {
-  const url = usePhotoUrl(path);
+function Photo({ path, alt, canView = true }: { path: string; alt: string; canView?: boolean }) {
+  const url = usePhotoUrl(path, canView);
+  if (!canView) return <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-muted p-4 text-center text-sm text-muted-foreground">This photo is private to the reporter and staff.</div>;
+  if (url.isError) return <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-muted p-4 text-center text-sm text-muted-foreground">Photo unavailable.</div>;
   return url.data ? <img src={url.data} alt={alt} className="aspect-video w-full rounded-xl object-cover" /> : <div className="aspect-video w-full animate-pulse rounded-xl bg-muted" />;
 }
 
@@ -26,12 +28,15 @@ function ReportDetail() {
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
   const q = useQuery({
-    queryKey: ["report", id],
+    queryKey: ["report", id, userId ?? "anonymous"],
     queryFn: async () => {
+      const verificationRequest = userId
+        ? supabase.from("verifications").select("*").eq("report_id", id).order("created_at")
+        : Promise.resolve({ data: [], error: null });
       const [r, h, v] = await Promise.all([
         supabase.from("reports").select("*, wards(name)").eq("id", id).single(),
         supabase.from("status_history").select("*").eq("report_id", id).order("changed_at"),
-        supabase.from("verifications").select("*").eq("report_id", id).order("created_at"),
+        verificationRequest,
       ]);
       if (r.error) throw r.error;
       return { report: r.data, history: h.data ?? [], verifications: v.data ?? [] };
@@ -70,7 +75,11 @@ function ReportDetail() {
   const nextStatus = STATUS_FLOW[STATUS_FLOW.indexOf(r.status) + 1];
   return (
     <div className="space-y-4 p-4">
-      <Photo path={r.photo_url} alt={`${cat.label} waste`} />
+      <Photo
+        path={r.photo_url}
+        alt={`${cat.label} waste`}
+        canView={r.photo_url.startsWith("/") || r.photo_url.startsWith("http") || r.user_id === userId || isStaff}
+      />
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="font-display text-xl font-bold">{cat.emoji} {cat.label}</h1>
         <StatusPill tone={statusTone(r.status)}>{STATUS_LABEL[r.status]}</StatusPill>
