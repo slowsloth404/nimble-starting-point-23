@@ -17,12 +17,15 @@ function Profile() {
   const data = useQuery({
     queryKey: ["me", "page", userId],
     enabled: !!userId,
+    refetchInterval: 10000,
     queryFn: async () => {
+      if (!userId) throw new Error("Sign in to view your reports.");
       const [r, n, b] = await Promise.all([
-        supabase.from("reports").select("*").eq("user_id", userId!).order("created_at", { ascending: false }),
-        supabase.from("notifications").select("*").eq("user_id", userId!).order("created_at", { ascending: false }).limit(20),
-        supabase.from("user_badges").select("*, badges(*)").eq("user_id", userId!),
+        supabase.from("reports").select("*").eq("user_id", userId).order("created_at", { ascending: false }),
+        supabase.from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(20),
+        supabase.from("user_badges").select("*, badges(*)").eq("user_id", userId),
       ]);
+      if (r.error || n.error || b.error) throw r.error ?? n.error ?? b.error;
       return { reports: r.data ?? [], notes: n.data ?? [], badges: b.data ?? [] };
     },
   });
@@ -44,7 +47,9 @@ function Profile() {
       <section><h2 className="mb-2 font-semibold">Notifications</h2>
         <ul className="space-y-1 text-sm">{(data.data?.notes ?? []).map((n) => <li key={n.id} className="rounded border border-border bg-card p-2">{n.message} <span className="text-xs text-muted-foreground">· {timeAgo(n.created_at)}</span></li>)}</ul>
       </section>
+      {data.isError && <p role="alert" className="text-sm text-destructive">Your reports could not load. <Button variant="link" onClick={() => data.refetch()}>Try again</Button></p>}
       <section><h2 className="mb-2 font-semibold">My reports</h2>
+        {data.data?.reports.length === 0 && <p className="text-sm text-muted-foreground">No reports yet.</p>}
         <ul className="space-y-2">{(data.data?.reports ?? []).map((r) => <li key={r.id}><Link to="/reports/$id" params={{ id: r.id }} className="flex justify-between rounded border border-border bg-card p-2 text-sm"><span>{categoryInfo(r.category).emoji} {r.ticket_id}</span><StatusPill tone={statusTone(r.status)}>{STATUS_LABEL[r.status]}</StatusPill></Link></li>)}</ul>
       </section>
       <Button variant="ghost" onClick={signOut}>Sign out</Button>

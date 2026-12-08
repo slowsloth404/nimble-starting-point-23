@@ -9,6 +9,7 @@ export default function ReportsMap({ reports, wards, onOpen, height = "70vh", he
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
+  const fitted = useRef("");
   const heatLayer = useRef<L.Layer | null>(null);
   const openRef = useRef(onOpen);
   openRef.current = onOpen;
@@ -42,7 +43,11 @@ export default function ReportsMap({ reports, wards, onOpen, height = "70vh", he
         mk.on("click", () => openRef.current(r.id));
       });
     }
-    if (reports.length) m.fitBounds(L.latLngBounds(reports.map((r) => [r.lat, r.lng] as [number, number])), { padding: [30, 30], maxZoom: 15 });
+    const boundsKey = reports.map((r) => r.id).sort().join(",");
+    if (reports.length && fitted.current !== boundsKey) {
+      m.fitBounds(L.latLngBounds(reports.map((r) => [r.lat, r.lng] as [number, number])), { padding: [30, 30], maxZoom: 15 });
+      fitted.current = boundsKey;
+    }
   }, [reports, wards, heat]);
 
   return <div ref={el} style={{ height }} className="w-full" />;
