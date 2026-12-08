@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Share sign-in forms through `AuthForm` and validation through `lib/validation`; this keeps citizen and municipality login behavior consistent.
+- Load Leaflet location pickers lazily inside ClientOnly because Leaflet requires browser globals.
+- Record staff cleanup through the transactional database function and private cleanup evidence; this keeps the photo and status atomic without awarding citizen points.
+- Validate report and verification inputs in both the browser and database triggers because direct Data API requests must obey the same rules.

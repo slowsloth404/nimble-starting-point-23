@@ -3,6 +3,7 @@
  * through short-lived signed links. Demo photos ("/demo/...") are plain files.
  */
 import { useQuery } from "@tanstack/react-query";
+import { validatePhoto } from "./validation";
 import { supabase } from "@/integrations/supabase/client";
 
 const BUCKET = "report-photos";
@@ -22,14 +23,16 @@ async function downscale(file: File, maxSize = 1280): Promise<Blob> {
 
 /** Uploads a photo into the user's own folder and returns its storage path. */
 export async function uploadPhoto(userId: string, file: File, prefix = "report"): Promise<string> {
+  validatePhoto(file);
   let blob: Blob = file;
   try {
     blob = await downscale(file);
   } catch {
     // If the browser can't resize (rare), upload the original.
   }
-  const path = `${userId}/${prefix}-${Date.now()}.jpg`;
-  const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
+  const extension = blob === file ? (file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg") : "jpg";
+  const path = `${userId}/${prefix}-${crypto.randomUUID()}.${extension}`;
+  const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: blob.type || file.type });
   if (error) throw new Error(`Photo upload failed: ${error.message}`);
   return path;
 }
@@ -52,4 +55,9 @@ export function usePhotoUrl(path: string | null | undefined, enabled = true) {
       return data.signedUrl;
     },
   });
+}
+
+/** Best-effort cleanup when saving a report fails after the upload. */
+export async function removeUnattachedPhoto(path: string) {
+  await supabase.storage.from(BUCKET).remove([path]);
 }

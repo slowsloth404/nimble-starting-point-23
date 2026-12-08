@@ -1,5 +1,12 @@
 # EcoMap roadmap
 
+## December 9 prototype repair
+- [ ] Repair session restoration, role-aware login, reset recovery, and remove shared credentials
+- [ ] Validate uploads and reports; add manual map location selection
+- [ ] Verify Bhatkal data, map updates, and database-derived statistics
+- [ ] Add municipality sign-in URL and private cleanup evidence workflow
+- [ ] Test citizen → report → staff cleanup → citizen tracking and access restrictions
+
 ## Part 1 (core)
 - [x] Roles, user_roles, official_emails allow-list, admin page, access denied
 - [x] Email auth with verification (+ Google, forgot password, resend link), profile (username, points, level, role)

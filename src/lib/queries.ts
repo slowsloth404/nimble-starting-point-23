@@ -10,6 +10,7 @@ export type Ward = Pick<
 
 export const reportsQuery = queryOptions({
   queryKey: ["reports"],
+  refetchInterval: 10000,
   queryFn: async () => {
     const { data, error } = await supabase.from("reports").select("*").order("created_at", { ascending: false });
     if (error) throw error;
@@ -29,6 +30,7 @@ export const wardsQuery = queryOptions({
 
 export const statsQuery = queryOptions({
   queryKey: ["stats"],
+  refetchInterval: 10000,
   queryFn: async () => {
     const { data, error } = await supabase.rpc("public_stats");
     if (error) throw error;

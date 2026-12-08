@@ -36,6 +36,46 @@ export type Database = {
         }
         Relationships: []
       }
+      cleanup_evidence: {
+        Row: {
+          created_at: string
+          id: string
+          photo_path: string
+          report_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          photo_path: string
+          report_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          photo_path?: string
+          report_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cleanup_evidence_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "reports"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cleanup_evidence_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       municipality_notifications: {
         Row: {
           body: string
@@ -494,6 +534,10 @@ export type Database = {
         Returns: undefined
       }
       check_badges: { Args: { p_user: string }; Returns: undefined }
+      complete_municipality_cleanup: {
+        Args: { p_photo: string; p_report: string }
+        Returns: undefined
+      }
       distance_m: {
         Args: { lat1: number; lat2: number; lng1: number; lng2: number }
         Returns: number

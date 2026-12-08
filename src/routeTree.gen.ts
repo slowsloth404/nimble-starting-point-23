@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as MunicipalityLoginRouteImport } from './routes/municipality-login'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -50,6 +51,11 @@ const MapRoute = MapRouteImport.update({
   path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MunicipalityLoginRoute = MunicipalityLoginRouteImport.update({
+  id: '/municipality-login',
+  path: '/municipality-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/leaderboard': typeof LeaderboardRoute
   '/map': typeof MapRoute
+  '/municipality-login': typeof MunicipalityLoginRoute
   '/profile': typeof ProfileRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/leaderboard': typeof LeaderboardRoute
   '/map': typeof MapRoute
+  '/municipality-login': typeof MunicipalityLoginRoute
   '/profile': typeof ProfileRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/leaderboard': typeof LeaderboardRoute
   '/map': typeof MapRoute
+  '/municipality-login': typeof MunicipalityLoginRoute
   '/profile': typeof ProfileRoute
   '/report': typeof ReportRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/leaderboard'
     | '/map'
+    | '/municipality-login'
     | '/profile'
     | '/report'
     | '/reset-password'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/leaderboard'
     | '/map'
+    | '/municipality-login'
     | '/profile'
     | '/report'
     | '/reset-password'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/leaderboard'
     | '/map'
+    | '/municipality-login'
     | '/profile'
     | '/report'
     | '/reset-password'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   LeaderboardRoute: typeof LeaderboardRoute
   MapRoute: typeof MapRoute
+  MunicipalityLoginRoute: typeof MunicipalityLoginRoute
   ProfileRoute: typeof ProfileRoute
   ReportRoute: typeof ReportRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/municipality-login': {
+      id: '/municipality-login'
+      path: '/municipality-login'
+      fullPath: '/municipality-login'
+      preLoaderRoute: typeof MunicipalityLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   LeaderboardRoute: LeaderboardRoute,
   MapRoute: MapRoute,
+  MunicipalityLoginRoute: MunicipalityLoginRoute,
   ProfileRoute: ProfileRoute,
   ReportRoute: ReportRoute,
   ResetPasswordRoute: ResetPasswordRoute,
